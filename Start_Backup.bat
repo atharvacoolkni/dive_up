@@ -24,7 +24,7 @@ if errorlevel 1 goto :failed
 if not exist ".venv\Scripts\python.exe" goto :failed
 
 :dependencies
-".venv\Scripts\python.exe" -c "import telethon, cryptg" >nul 2>nul
+".venv\Scripts\python.exe" -c "import telethon, sys; assert telethon.__version__ == '1.46.0'; sys.version_info < (3,11) or __import__('cryptg')" >nul 2>nul
 if errorlevel 1 (
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto :failed

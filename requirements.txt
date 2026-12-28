@@ -1,2 +1,2 @@
-Telethon>=1.36,<2
-cryptg>=0.6,<1
+Telethon==1.46.0
+cryptg==0.6.1 ; python_version >= "3.11"
