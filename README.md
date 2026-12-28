@@ -1,5 +1,7 @@
 # Drive Up (preview)
 
+**[Browser version and release checklist](web/README.md)** · Direct Telegram-to-Drive transfers without rclone. The web preview requires operator setup and live validation. The instructions below cover the original Python version.
+
 Back up selected Telegram chats to a Google Drive folder from your own computer.
 Start with one small chat and a private test folder. Check the transcript and open a few files before relying on a backup.
 

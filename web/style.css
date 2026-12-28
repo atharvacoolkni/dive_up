@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7f3;
+  color: #163a33;
+  font:
+    16px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+header,
+nav,
+header b,
+.intro,
+.row,
+footer,
+.check {
+  display: flex;
+  align-items: center;
+}
+header,
+.intro,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding: 17px max(4%, (100% - 1024px)/2);
+  border-bottom: 1px solid #dce4dd;
+}
+header b {
+  gap: 10px;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+nav {
+  gap: 22px;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+  color: #07594d;
+  font-family: inherit;
+  text-decoration: none;
+}
+button {
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #bfd4c9;
+  background: #f4faf6;
+  border-radius: 10px;
+  padding: 10px 17px;
+}
+button:hover,
+a:hover,
+summary:hover {
+  color: #167865;
+  background: #e6f4e9;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+nav button,
+footer button,
+.close {
+  background: none;
+  border: 0;
+  padding: 4px;
+}
+nav a {
+  font-size: 14px;
+  font-weight: 600;
+}
+main {
+  max-width: 980px;
+  padding: 0 24px;
+  margin: auto;
+}
+.intro {
+  margin: 42px 0 28px;
+}
+h1 {
+  font-size: clamp(32px, 4.5vw, 49px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  margin: 0 0 10px;
+}
+p,
+small,
+footer {
+  color: #526861;
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.panel,
+dialog {
+  background: white;
+  border: 1px solid #dbe3dc;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 5px 14px #20372a05;
+}
+.row {
+  gap: 13px;
+}
+.row button {
+  margin-left: auto;
+}
+.brand {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f5f6f5;
+}
+.tg {
+  background: #239ed7;
+  color: white;
+  transform: rotate(-36deg);
+  font-size: 25px;
+}
+strong {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+  margin: 21px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  color: inherit;
+  padding: 13px;
+  border: 1px solid #c9d5ce;
+  border-radius: 9px;
+  margin-top: 7px;
+  background: #fcfdfb;
+}
+hr {
+  border: none;
+  border-top: 1px solid #e1e7e1;
+  margin: 24px 0;
+}
+.hint,
+footer {
+  font-size: 13px;
+  margin-top: 13px;
+}
+.check {
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+input[type="checkbox"] {
+  accent-color: #096453;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+#start,
+#save,
+#approve {
+  width: 100%;
+  background: #07594d;
+  color: white;
+  font-size: 16px;
+  padding: 15px;
+  margin-top: 23px;
+}
+#start:hover {
+  background: #12493e;
+}
+#start span {
+  float: right;
+  color: #def99f;
+}
+#activity {
+  padding: 17px 22px;
+  border-radius: 13px;
+  background: #e4efe6;
+  margin-top: 22px;
+  overflow-wrap: anywhere;
+}
+#activity.error {
+  background: #ffe9df;
+  color: #8a3218;
+}
+footer {
+  padding-bottom: 28px;
+}
+dialog {
+  max-width: min(440px, 94vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #082b2570;
+}
+h2 {
+  margin: 0 0 12px;
+}
+.close {
+  float: right;
+  font-size: 24px;
+}
+dialog p {
+  margin: 12px 0;
+}
+canvas {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+}
+progress {
+  display: block;
+  width: 100%;
+  accent-color: #07594d;
+}
+#progress {
+  font-size: 14px;
+}
+#controls {
+  margin-top: 12px;
+}
+#filters {
+  margin-top: 21px;
+}
+@media (max-width: 740px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .intro svg {
+    display: none;
+  }
+  .intro {
+    margin: 28px 0 20px;
+  }
+  .panel {
+    padding: 21px;
+  }
+  main {
+    padding: 0 15px;
+  }
+  nav {
+    gap: 9px;
+  }
+  footer {
+    display: block;
+  }
+  header b {
+    font-size: 19px;
+  }
+  .row button {
+    padding: 9px;
+  }
+  .check {
+    font-size: 15px;
+  }
+  header b svg {
+    width: 27px;
+  }
+}

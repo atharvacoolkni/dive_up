@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>DriveUp · Telegram to Google Drive</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <b
+        ><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#07594d" />
+          <path d="M7 19 18 7l11 12h-7v9h-8v-9" fill="#d8f98a" /></svg
+        >DriveUp</b
+      >
+      <nav>
+        <button id="settings">Setup</button><button id="privacy">Privacy</button
+        ><a
+          href="https://github.com/atharvacoolkni/dive_up"
+          target="_blank"
+          rel="noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Back up a channel</h1>
+          <p>Move Telegram files and messages to your Google Drive.</p>
+        </div>
+        <svg viewBox="0 0 260 94" width="248" aria-hidden="true">
+          <path
+            d="M5 68C98 10 109 105 73 83S156 0 200 42"
+            stroke="#458277"
+            stroke-dasharray="4 5"
+            stroke-width="2"
+            fill="none"
+          />
+          <g transform="translate(171 21) rotate(-13)">
+            <path d="M0 16 81 0 48 57 32 31Z" fill="#07594d" />
+            <path d="M32 31 81 0 33 45" fill="#adce62" />
+            <path d="M33 45 41 36 32 31" fill="#183c33" />
+            <path d="M0 16 81 0 26 26" fill="#c7ed78" />
+          </g>
+        </svg>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="row">
+            <span class="brand tg">➤</span>
+            <div>
+              <strong>Telegram</strong><small id="tgUser">Source channel</small>
+            </div>
+            <button id="tg">Connect</button>
+          </div>
+          <label for="channel">Channel link</label
+          ><input
+            id="channel"
+            type="url"
+            autocomplete="off"
+            placeholder="https://t.me/channel"
+          />
+          <hr />
+          <div class="row">
+            <span class="brand"
+              ><svg viewBox="0 0 36 32" width="31" aria-hidden="true">
+                <path fill="#08a55a" d="M12 1h12L6 31 0 21z" />
+                <path fill="#ffbe00" d="M12 1h12l12 20H24z" />
+                <path fill="#4085f4" d="M12 21h24l-6 10H6z" /></svg
+            ></span>
+            <div>
+              <strong>Google Drive</strong
+              ><small id="gUser">Destination folder</small>
+            </div>
+            <button id="google">Connect</button>
+          </div>
+          <label for="folder">Drive folder link</label
+          ><input
+            id="folder"
+            type="url"
+            autocomplete="off"
+            placeholder="https://drive.google.com/drive/folders/…"
+          />
+          <p class="hint">
+            Use a folder you can edit. Anyone with access can read the backup.
+          </p>
+        </section>
+        <aside class="panel">
+          <strong>Include in backup</strong>
+          <div id="filters"></div>
+          <hr />
+          <details>
+            <summary>Transfer options</summary>
+            <label>From<input id="from" type="date" /></label
+            ><label>Through<input id="until" type="date" /></label>
+            <label
+              >Simultaneous files<select id="workers">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+              </select></label
+            >
+            <label class="check"
+              ><input id="watch" type="checkbox" />Check every 5 minutes</label
+            >
+          </details>
+          <button id="start">Start backup <span>→</span></button>
+          <div id="controls" hidden>
+            <button id="pause">Pause</button> <button id="stop">Stop</button>
+          </div>
+        </aside>
+      </div>
+      <section id="activity" role="status">
+        <span id="status">Connect both accounts to begin.</span>
+        <div id="progress"></div>
+      </section>
+      <footer>
+        Transfers run in this browser. Keep this tab open.
+        <button id="clear">Disconnect &amp; clear data</button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2 id="title"></h2>
+      <div id="content"></div>
+    </dialog>
+    <template id="config"
+      ><p>
+        For self-hosted copies, enter your application credentials. These values
+        stay in this tab.
+      </p>
+      <label>Telegram API ID<input id="apiId" inputmode="numeric" /></label
+      ><label>Telegram API hash<input type="password" id="apiHash" /></label
+      ><label>Google web client ID<input id="clientId" /></label>
+      <p>
+        <a href="https://my.telegram.org" target="_blank" rel="noreferrer"
+          >Telegram apps ↗</a
+        >
+        ·
+        <a
+          href="https://console.cloud.google.com/apis/credentials"
+          target="_blank"
+          rel="noreferrer"
+          >Google Cloud ↗</a
+        >
+      </p>
+      <button id="save">Apply settings</button></template
+    >
+    <noscript>Enable JavaScript to connect your accounts.</noscript>
+  </body>
+</html>

@@ -9,3 +9,12 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/tests.yml
+!/web/
+!/web/*.mjs
+!/web/*.cjs
+!/web/index.html
+!/web/package.json
+!/web/package-lock.json
+!/web/README.md
+!/web/style.css
+!/.github/workflows/web.yml
