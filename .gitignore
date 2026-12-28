@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/Start_Backup.bat
+!/telegram_drive_backup.py
+!/test_backup.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tests.yml
