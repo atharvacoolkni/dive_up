@@ -9,7 +9,15 @@ export class Drive {
     this.signal = signal;
   }
   async request(url, options = {}) {
-    if (new URL(url).origin !== "https://www.googleapis.com")
+    const endpoint = new URL(url);
+    if (
+      endpoint.origin !== "https://www.googleapis.com" ||
+      !/^\/(?:upload\/)?drive\/v3\/files(?:\/[a-zA-Z0-9_-]+)?$/.test(
+        endpoint.pathname,
+      ) ||
+      endpoint.username ||
+      endpoint.password
+    )
       throw Error("Invalid Google upload URL.");
     const headers = {
       Authorization: "Bearer " + this.token,
@@ -24,6 +32,8 @@ export class Drive {
         ...options,
         headers,
         redirect: "error",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
         signal: AbortSignal.any([this.signal, AbortSignal.timeout(120000)]),
       });
     } catch (e) {
@@ -48,6 +58,33 @@ export class Drive {
       ),
       { transient, after: Number(response.headers.get("Retry-After")) * 1000 },
     );
+  }
+  async home() {
+    const q =
+      "trashed=false and mimeType='" +
+      folderType +
+      "' and appProperties has { key='driveUpRoot' and value='v1' } and 'root' in parents";
+    const lookup = await retry(() =>
+      this.request(
+        base +
+          "?" +
+          new URLSearchParams({ q, fields: "files(id,name)", spaces: "drive" }),
+      ),
+    );
+    if (!lookup.ok) throw Error("Cannot check the DriveUp folder.");
+    const existing = (await lookup.json()).files[0];
+    if (existing) return existing;
+    const created = await this.request(base + "?fields=id,name", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "DriveUp",
+        mimeType: folderType,
+        appProperties: { driveUpRoot: "v1" },
+      }),
+    });
+    if (!created.ok) throw Error("Could not create the DriveUp folder.");
+    return created.json();
   }
   async file(id) {
     const response = await retry(() =>
@@ -110,6 +147,12 @@ export class Drive {
     return url;
   }
   async put(url, body, pos, size) {
+    const u = new URL(url);
+    if (
+      u.pathname !== "/upload/drive/v3/files" ||
+      !u.searchParams.get("upload_id")
+    )
+      throw Error("Invalid Google upload session.");
     const range = body
       ? "bytes " + pos + "-" + (pos + body.length - 1) + "/" + size
       : "bytes */" + size;

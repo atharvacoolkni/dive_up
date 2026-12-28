@@ -150,9 +150,25 @@ test("probe parses 308 and missing range", async () => {
   const d = new Drive("", {}, new AbortController().signal);
   d.request = async () =>
     new Response(null, { status: 308, headers: { Range: "bytes=0-123" } });
-  assert.equal((await d.probe("url", 444)).offset, 124);
+  assert.equal(
+    (
+      await d.probe(
+        "https://www.googleapis.com/upload/drive/v3/files?upload_id=test",
+        444,
+      )
+    ).offset,
+    124,
+  );
   d.request = async () => new Response(null, { status: 308 });
-  assert.equal((await d.probe("url", 444)).offset, 0);
+  assert.equal(
+    (
+      await d.probe(
+        "https://www.googleapis.com/upload/drive/v3/files?upload_id=test",
+        444,
+      )
+    ).offset,
+    0,
+  );
 });
 test("does not send authorization outside Drive", async () => {
   const d = new Drive("", {}, new AbortController().signal);
@@ -234,4 +250,35 @@ test("synthetic channel transfers media and text once and skips protected and di
   await backup(params);
   assert.equal(uploads.size, 0);
   await forget();
+});
+test("default destination reuses only the app folder", async () => {
+  const drive = new Drive("", {}, new AbortController().signal);
+  drive.request = async (url) => {
+    const q = new URL(url).searchParams.get("q");
+    assert.match(q, /driveUpRoot/);
+    assert.match(q, /trashed=false/);
+    return Response.json({ files: [{ id: "existing" }] });
+  };
+  assert.equal((await drive.home()).id, "existing");
+});
+test("creates one app-marked folder without changing sharing", async () => {
+  const drive = new Drive("", {}, new AbortController().signal);
+  drive.request = async (url, options) => {
+    if (!options) return Response.json({ files: [] });
+    assert.equal(options.method, "POST");
+    assert.deepEqual(JSON.parse(options.body), {
+      name: "DriveUp",
+      mimeType: "application/vnd.google-apps.folder",
+      appProperties: { driveUpRoot: "v1" },
+    });
+    return Response.json({ id: "new" });
+  };
+  assert.equal((await drive.home()).id, "new");
+});
+test("invalid checkpoint URLs fail before network access", async () => {
+  const drive = new Drive("", {}, new AbortController().signal);
+  await assert.rejects(
+    drive.probe("https://www.googleapis.com/calendar/v3?upload_id=x", 50),
+    /Invalid/,
+  );
 });
