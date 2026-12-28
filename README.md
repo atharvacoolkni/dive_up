@@ -1,5 +1,9 @@
 # Drive Up (preview)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/atharvacoolkni/dive_up)
+
+The Blueprint builds one static site from the web directory. Choose a free Hobby workspace and check the deployment summary before applying. Monitor included build minutes and bandwidth. Register the resulting HTTPS origin in Google Cloud before testing sign-in. See the [operator guide](web/README.md) for setup and privacy limits. No private credentials belong in the repository or public build.
+
 **[Browser version and release checklist](web/README.md)** · Direct Telegram-to-Drive transfers without rclone. The web preview requires operator setup and live validation. The instructions below cover the original Python version.
 
 Back up selected Telegram chats to a Google Drive folder from your own computer.
