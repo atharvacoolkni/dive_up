@@ -43,14 +43,30 @@ try {
     );
     assert.equal(await page.locator("#filters input:checked").count(), 6);
     await page.click("#settings");
-    await page.locator("#apiId").waitFor();
+    await page.click("#next");
+    assert.match(await page.textContent("#problem"), /numeric/);
+    await page.fill("#apiId", "12345");
+    await page.fill("#apiHash", "a".repeat(32));
+    await page.click("#next");
+    assert.equal(await page.textContent("#origin"), new URL(page.url()).origin);
+    await page.click("#save");
+    assert.match(await page.textContent("#problem"), /client ID/);
+    await page.click("#back");
     await page.click(".close");
-    assert.equal(await page.isDisabled("#start"), true);
-    assert.match(await page.textContent("#status"), /Local setup/);
   }
-  await page.click("#settings");
-  await page.fill("#clientId", "123-test.apps.googleusercontent.com");
-  await page.click("#save");
+  async function configure(remember) {
+    await page.click("#start");
+    await page.fill("#apiId", "12345");
+    await page.fill("#apiHash", "a".repeat(32));
+    await page.click("#next");
+    await page.fill("#clientId", "123-test.apps.googleusercontent.com");
+    if (remember) await page.check("#remember");
+    await page.click("#save");
+    await page.waitForFunction(
+      () => document.querySelector("#settings").textContent === "Settings",
+    );
+  }
+  await configure(false);
   await page.route("https://accounts.google.com/gsi/client", (route) =>
     route.fulfill({
       contentType: "application/javascript",
@@ -60,7 +76,7 @@ try {
        if(opts.scope!=="https://www.googleapis.com/auth/drive.file"||opts.include_granted_scopes!==false)throw Error("Unexpected scope")
        opts.callback({access_token:"fixture",expires_in:3600})
       }}},
-      hasGrantedAllScopes:()=>false
+      revoke:(token,done)=>done({success:true}),hasGrantedAllScopes:()=>location.hostname==="driveup.test"
     }}}
   `,
     }),
@@ -75,11 +91,52 @@ try {
     });
   });
   await page.goto("https://driveup.test/");
-  assert.equal(await page.isVisible("#settings"), false);
-  assert.equal(await page.locator("#config").count(), 0);
-  assert.equal(await page.isDisabled("#tg"), true);
-  assert.equal(await page.isDisabled("#google"), true);
-  assert.match(await page.textContent("#status"), /Preview only/);
+  await configure(true);
+  await page.waitForFunction(async () => {
+    const db = await new Promise((resolve) => {
+      const r = indexedDB.open("driveup-account-v1");
+      r.onsuccess = () => resolve(r.result);
+    });
+    const data = await new Promise((resolve) => {
+      const r = db.transaction("account").objectStore("account").get("profile");
+      r.onsuccess = () => resolve(r.result);
+    });
+    db.close();
+    return (
+      data?.key?.extractable === false &&
+      data.ciphertext instanceof ArrayBuffer &&
+      !JSON.stringify(data).includes("123-test")
+    );
+  });
+  await page.reload();
+  await page.waitForFunction(
+    () => document.querySelector("#settings").textContent === "Settings",
+  );
+  await page.click("#google");
+  await page.click("#approve");
+  await page.waitForFunction(
+    () => document.querySelector("#google").textContent === "Reconnect",
+  );
+  await page.reload();
+  await page.waitForFunction(
+    () => document.querySelector("#google").textContent === "Reconnect",
+  );
+  await page.fill("#channel", "https://t.me/example");
+  await page.fill("#folder", "https://drive.google.com/drive/folders/test");
+  page.once("dialog", (d) => d.accept());
+  await Promise.all([page.waitForEvent("load"), page.click("#clear")]);
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#settings").textContent === "Setup" &&
+      !document.querySelector("#start").disabled,
+  );
+  await configure(false);
+  await page.reload();
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#settings").textContent === "Setup" &&
+      !document.querySelector("#start").disabled,
+  );
   assert.deepEqual(errors, []);
   console.log("Chrome desktop and mobile layout checks passed");
 } finally {

@@ -22,8 +22,7 @@
         >DriveUp</b
       >
       <nav>
-        <button id="settings" hidden>Local setup</button
-        ><button id="privacy">Privacy</button
+        <button id="settings">Setup</button><button id="privacy">Privacy</button
         ><a
           href="https://github.com/atharvacoolkni/dive_up"
           target="_blank"
@@ -137,28 +136,79 @@
       <h2 id="title"></h2>
       <div id="content"></div>
     </dialog>
-    <template id="config"
-      ><p>
-        For self-hosted copies, enter your application credentials. These values
-        stay in this tab.
-      </p>
-      <label>Telegram API ID<input id="apiId" inputmode="numeric" /></label
-      ><label>Telegram API hash<input type="password" id="apiHash" /></label
-      ><label>Google web client ID<input id="clientId" /></label>
-      <p>
-        <a href="https://my.telegram.org" target="_blank" rel="noreferrer"
-          >Telegram apps ↗</a
+    <template id="config">
+      <section id="step1">
+        <small>Step 1 of 2 · Telegram</small>
+        <p>
+          Open
+          <a
+            href="https://my.telegram.org/apps"
+            target="_blank"
+            rel="noreferrer"
+            >Telegram API development tools ↗</a
+          >
+          and create an app. Copy the two values below. These identify your app.
+          You’ll sign in separately by QR code.
+        </p>
+        <label
+          >API ID<input id="apiId" inputmode="numeric" autocomplete="off"
+        /></label>
+        <label
+          >API hash<input type="password" id="apiHash" autocomplete="off"
+        /></label>
+        <p class="hint">
+          Only enter credentials on a build you trust. The running page can read
+          these values.
+        </p>
+        <button id="next">Continue to Google Drive</button>
+      </section>
+      <section id="step2" hidden>
+        <small>Step 2 of 2 · Google Drive</small>
+        <div id="manual">
+          <p>
+            In
+            <a
+              href="https://console.cloud.google.com/apis/library/drive.googleapis.com"
+              target="_blank"
+              rel="noreferrer"
+              >Google Cloud ↗</a
+            >, enable Google Drive API. Configure the consent screen and add
+            yourself as a test user if needed.
+          </p>
+          <p>
+            Create a
+            <a
+              href="https://console.cloud.google.com/auth/clients"
+              target="_blank"
+              rel="noreferrer"
+              >Web application OAuth client ↗</a
+            >. Add this exact authorized JavaScript origin.
+          </p>
+          <code id="origin"></code><button id="copy">Copy origin</button>
+          <label
+            >Google web client ID<input
+              id="clientId"
+              autocomplete="off"
+              placeholder="…apps.googleusercontent.com"
+          /></label>
+          <small>Use only the public ID. Never enter a client secret.</small>
+        </div>
+        <p id="provided" hidden>
+          DriveUp is configured for Google sign-in. You’ll grant access to files
+          created or authorized for this app.
+        </p>
+        <label class="check"
+          ><input id="remember" type="checkbox" />Remember this browser</label
         >
-        ·
-        <a
-          href="https://console.cloud.google.com/apis/credentials"
-          target="_blank"
-          rel="noreferrer"
-          >Google Cloud ↗</a
+        <small
+          >Private devices only. Saves encrypted settings and sessions with a
+          browser-held key. Anyone using this browser profile can access the
+          accounts. Google may ask you to reconnect.</small
         >
-      </p>
-      <button id="save">Apply settings</button></template
-    >
+        <button id="save">Finish setup</button><button id="back">Back</button>
+      </section>
+      <p role="alert" id="problem"></p>
+    </template>
     <noscript>Enable JavaScript to connect your accounts.</noscript>
   </body>
 </html>

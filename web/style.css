@@ -282,3 +282,38 @@ progress {
     width: 27px;
   }
 }
+#next,
+#save {
+  display: block;
+  background: #07594d;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+}
+#problem {
+  color: #943519;
+  font-size: 14px;
+}
+#origin {
+  display: block;
+  overflow-wrap: anywhere;
+  background: #eff5ee;
+  padding: 9px;
+  margin-bottom: 6px;
+}
+#back {
+  margin-top: 8px;
+}
+#modal {
+  max-height: 90dvh;
+  overflow: auto;
+}
+#modal a {
+  text-decoration: underline;
+}
+#step1 > small:first-child,
+#step2 > small:first-child {
+  font-weight: 600;
+  color: #07594d;
+}
